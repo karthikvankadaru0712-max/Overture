@@ -1,0 +1,19 @@
+# env
+.env
+.env.local
+*.env
+
+# node
+node_modules/
+frontend/dist/
+frontend/.vite/
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# misc
+.DS_Store
+*.log
