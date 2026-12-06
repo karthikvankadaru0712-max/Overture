@@ -1,6 +1,7 @@
 import { authApi } from "@/services/api/authApi";
 
-const BASE_URL = import.meta.env.VITE_BACKEND_URL || "http://localhost:8000";
+const BASE_URL = import.meta.env.VITE_BACKEND_URL
+  || (import.meta.env.DEV ? "http://localhost:8000" : "https://overture-dkz6.onrender.com");
 
 export class ApiError extends Error {
   status: number;

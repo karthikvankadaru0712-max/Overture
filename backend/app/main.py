@@ -10,10 +10,12 @@ app = FastAPI(
     version="0.1.0",
 )
 
+allowed_origins = list(dict.fromkeys([*settings.cors_origins, settings.frontend_url]))
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=settings.cors_origins,
-    allow_origin_regex=r"http://localhost:\d+",  # Vite may bind to 5174+ if 5173 is taken
+    allow_origins=allowed_origins,
+    allow_origin_regex=r"https?://localhost:\d+",  # Local Vite may bind to 5174+ if 5173 is taken
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
